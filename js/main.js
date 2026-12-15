@@ -210,5 +210,92 @@ document.querySelectorAll(".faq-item").forEach((item) => {
   });
 });
 
+/* ---------- Consulta de disponibilidad ----------
+   Cada <form data-booking="..."> arma solo el mensaje de WhatsApp con lo que
+   la persona elige: se ve en la burbuja de vista previa y el botón ya lleva
+   ese texto. Para cambiar la redacción, editá los "builders" de abajo. */
+const pad = (n) => String(n).padStart(2, "0");
+const toISO = (d) => `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}`;
+const fromISO = (s) => { const [y, m, d] = s.split("-").map(Number); return new Date(y, m - 1, d); };
+const fmtDate = (s) => { const d = fromISO(s); return `${pad(d.getDate())}/${pad(d.getMonth() + 1)}/${String(d.getFullYear()).slice(-2)}`; };
+const weekday = (s) => fromISO(s).toLocaleDateString("es-AR", { weekday: "long" });
+const addDays = (s, n) => { const d = fromISO(s); d.setDate(d.getDate() + n); return toISO(d); };
+const MISSING = "__/__/__";
+
+// Cada builder devuelve partes: texto común o { v } para resaltar lo elegido en la vista previa.
+const bookingBuilders = {
+  alojamiento: (f) => {
+    const inn = f.checkin.value, out = f.checkout.value;
+    return [
+      "¡Hola Novaup! Quería consultarte del ", { v: inn ? fmtDate(inn) : MISSING },
+      " al ", { v: out ? fmtDate(out) : MISSING },
+      " si tenían disponibilidad para ", { v: f.guests.value },
+      ", para ", { v: f.room.value }, ".\n\n¡Gracias!",
+    ];
+  },
+  balneario: (f) => {
+    const date = f.date.value;
+    const service = f.service.value;
+    return [
+      "¡Hola Novaup! Quería consultarte si tenían disponibilidad para el ",
+      { v: date ? `${weekday(date)} ${fmtDate(date)}` : MISSING },
+      ", para ", { v: f.people.value }, ", ", { v: f.space.value }, ".",
+      ...(service ? ["\n", { v: service }] : []),
+      "\n\n¡Gracias!",
+    ];
+  },
+};
+
+const escapeHTML = (s) => s.replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+
+document.querySelectorAll("form[data-booking]").forEach((form) => {
+  const build = bookingBuilders[form.dataset.booking];
+  if (!build) return;
+  const preview = form.querySelector("[data-preview]");
+  const submit = form.querySelector("[data-booking-submit]");
+  const nights = form.querySelector("[data-nights]");
+  const dates = [...form.querySelectorAll('input[type="date"]')];
+  const [first, second] = dates;
+
+  // No se puede elegir una fecha pasada; la salida siempre es posterior al ingreso.
+  const today = toISO(new Date());
+  dates.forEach((d) => (d.min = today));
+
+  const update = () => {
+    if (first && second) {
+      second.min = first.value ? addDays(first.value, 1) : addDays(today, 1);
+      if (first.value && second.value && second.value <= first.value) second.value = addDays(first.value, 1);
+    }
+    dates.forEach((d) => {
+      d.classList.toggle("has-value", !!d.value);
+      if (d.value) d.closest(".field").classList.remove("invalid");
+    });
+    if (nights) {
+      const n = first.value && second.value ? Math.round((fromISO(second.value) - fromISO(first.value)) / 864e5) : 0;
+      nights.textContent = n > 0 ? `· ${n} ${n === 1 ? "noche" : "noches"}` : "";
+    }
+    const parts = build(form.elements);
+    const text = parts.map((p) => (typeof p === "string" ? p : p.v)).join("");
+    preview.innerHTML = parts.map((p) => (typeof p === "string" ? escapeHTML(p) : `<mark>${escapeHTML(p.v)}</mark>`)).join("");
+    submit.href = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(text)}`;
+    submit.target = "_blank";
+    submit.rel = "noopener";
+  };
+
+  // Si falta una fecha, no se abre WhatsApp: se marca el campo y se abre el calendario.
+  submit.addEventListener("click", (e) => {
+    const empty = dates.filter((d) => !d.value);
+    if (!empty.length) return;
+    e.preventDefault();
+    empty.forEach((d) => d.closest(".field").classList.add("invalid"));
+    empty[0].focus();
+    try { empty[0].showPicker(); } catch (_) { /* navegador sin showPicker */ }
+  });
+  form.addEventListener("submit", (e) => { e.preventDefault(); submit.click(); });
+  form.addEventListener("input", update);
+  form.addEventListener("change", update);
+  update();
+});
+
 /* ---------- Año del footer ---------- */
 document.querySelectorAll("[data-year]").forEach((el) => (el.textContent = new Date().getFullYear()));

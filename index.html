@@ -68,12 +68,78 @@
       </div>
     </section>
 
-    <!-- ============ CTA RESERVA ============ -->
-    <section class="band reveal">
+    <!-- ============ CONSULTA DE DISPONIBILIDAD ============ -->
+    <!-- El mensaje de WhatsApp se arma solo con lo que eligen (ver js/main.js, "Consulta de disponibilidad"). -->
+    <section class="section booking-section" id="reservar">
       <div class="container">
-        <h2>Viví el verano en Novaup</h2>
-        <p>Carpas, sombrillas, playa, buena gastronomía y todo lo que necesitás en un solo lugar.</p>
-        <a class="btn btn-primary" data-wa="¡Hola Novaup! Quiero reservar una carpa/sombrilla. ¿Qué disponibilidad tienen?"><i class="fa-brands fa-whatsapp"></i> ¡Reservá tu lugar ahora! <i class="fa-solid fa-arrow-right"></i></a>
+        <div class="booking-card reveal">
+          <div class="booking-media">
+            <img src="https://images.unsplash.com/photo-1507525428034-b723cf961d3e?w=1400&q=80&auto=format&fit=crop" alt="Playa de arena frente al mar" loading="lazy">
+            <span class="booking-chip"><i class="fa-solid fa-umbrella-beach"></i> Frente al mar</span>
+          </div>
+          <form class="booking-body" data-booking="balneario" novalidate>
+            <span class="booking-tag">Balneario</span>
+            <h2>¡Viví un día diferente!</h2>
+            <p class="booking-lead">Consultá disponibilidad y prepará tu próxima visita.</p>
+
+            <div class="booking-fields">
+              <div class="field">
+                <label for="bal-date">Fecha de visita</label>
+                <div class="control control-date">
+                  <i class="fa-regular fa-calendar"></i>
+                  <input type="date" id="bal-date" name="date" required>
+                  <i class="fa-solid fa-chevron-down"></i>
+                </div>
+              </div>
+              <div class="field">
+                <label for="bal-people">Cantidad de personas</label>
+                <div class="control">
+                  <select id="bal-people" name="people">
+                    <option value="1 persona">1 persona</option>
+                    <option value="2 personas">2 personas</option>
+                    <option value="3 personas">3 personas</option>
+                    <option value="4 personas" selected>4 personas</option>
+                    <option value="5 personas">5 personas</option>
+                    <option value="6 personas">6 personas</option>
+                    <option value="más de 6 personas">Más de 6 personas</option>
+                  </select>
+                  <i class="fa-solid fa-chevron-down"></i>
+                </div>
+              </div>
+              <div class="field">
+                <label for="bal-space">¿Qué espacio te interesa?</label>
+                <div class="control">
+                  <select id="bal-space" name="space">
+                    <option value="con una carpa">Carpa</option>
+                    <option value="con sombrilla y reposeras" selected>Sombrilla y reposeras</option>
+                    <option value="con una mesa en el parador">Mesa en el parador</option>
+                  </select>
+                  <i class="fa-solid fa-chevron-down"></i>
+                </div>
+              </div>
+              <div class="field">
+                <label for="bal-service">¿Qué servicio te interesa?</label>
+                <div class="control">
+                  <select id="bal-service" name="service">
+                    <option value="Me interesan también las actividades recreativas.">Actividades recreativas</option>
+                    <option value="Me interesa también la gastronomía del parador.">Gastronomía</option>
+                    <option value="Me interesa también el servicio de duchas y vestuarios.">Duchas y vestuarios</option>
+                    <option value="Además, quería consultar por un evento privado.">Evento privado</option>
+                    <option value="">Ninguno en particular</option>
+                  </select>
+                  <i class="fa-solid fa-chevron-down"></i>
+                </div>
+              </div>
+            </div>
+
+            <div class="wa-preview" aria-live="polite">
+              <span class="wa-preview-label"><i class="fa-brands fa-whatsapp"></i> Así llega tu mensaje</span>
+              <p class="wa-bubble" data-preview></p>
+            </div>
+
+            <a class="btn booking-submit" data-booking-submit><i class="fa-regular fa-comment"></i> Preparar consulta por WhatsApp</a>
+          </form>
+        </div>
       </div>
     </section>
 

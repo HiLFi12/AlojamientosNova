@@ -120,12 +120,77 @@
       </div>
     </section>
 
-    <!-- ============ CTA RESERVA ============ -->
-    <section class="band reveal">
+    <!-- ============ CONSULTA DE DISPONIBILIDAD ============ -->
+    <!-- El mensaje de WhatsApp se arma solo con lo que eligen (ver js/main.js, "Consulta de disponibilidad"). -->
+    <section class="section booking-section" id="reservar">
       <div class="container">
-        <h2>Reservá tu próxima estadía</h2>
-        <p>Elegí la opción que más se adapte a tu viaje y viví una experiencia única.</p>
-        <a class="btn btn-primary" data-wa="¡Hola Novaup! Quiero consultar disponibilidad para alojarme. Fechas: "><i class="fa-brands fa-whatsapp"></i> Consultá disponibilidad <i class="fa-solid fa-arrow-right"></i></a>
+        <div class="booking-card reveal">
+          <div class="booking-media">
+            <img src="https://images.unsplash.com/photo-1618773928121-c32242e63f39?w=1400&q=80&auto=format&fit=crop" alt="Habitación luminosa con cama matrimonial" loading="lazy">
+            <span class="booking-chip"><i class="fa-solid fa-mug-hot"></i> Desayuno incluido</span>
+          </div>
+          <form class="booking-body" data-booking="alojamiento" novalidate>
+            <span class="booking-tag">Alojamiento</span>
+            <h2>Encontrá tu próximo descanso</h2>
+            <p class="booking-lead">Consultá disponibilidad y tarifas para tu estadía.</p>
+
+            <div class="booking-fields">
+              <div class="field">
+                <label for="aloj-in">Fecha de ingreso</label>
+                <div class="control control-date">
+                  <i class="fa-regular fa-calendar"></i>
+                  <input type="date" id="aloj-in" name="checkin" required>
+                  <i class="fa-solid fa-chevron-down"></i>
+                </div>
+              </div>
+              <div class="field">
+                <label for="aloj-out">Fecha de salida <span class="nights" data-nights></span></label>
+                <div class="control control-date">
+                  <i class="fa-regular fa-calendar"></i>
+                  <input type="date" id="aloj-out" name="checkout" required>
+                  <i class="fa-solid fa-chevron-down"></i>
+                </div>
+              </div>
+              <div class="field">
+                <label for="aloj-guests">Cantidad de huéspedes</label>
+                <div class="control">
+                  <select id="aloj-guests" name="guests">
+                    <option value="1 persona">1 persona</option>
+                    <option value="2 personas" selected>2 personas</option>
+                    <option value="3 personas">3 personas</option>
+                    <option value="4 personas">4 personas</option>
+                    <option value="5 personas">5 personas</option>
+                    <option value="6 personas">6 personas</option>
+                    <option value="más de 6 personas">Más de 6 personas</option>
+                  </select>
+                  <i class="fa-solid fa-chevron-down"></i>
+                </div>
+              </div>
+              <div class="field">
+                <label for="aloj-room">Tipo de habitación</label>
+                <div class="control">
+                  <select id="aloj-room" name="room">
+                    <option value="una habitación doble">Habitación doble</option>
+                    <option value="una habitación triple">Habitación triple</option>
+                    <option value="una habitación cuádruple">Habitación cuádruple</option>
+                    <option value="una suite">Suite</option>
+                    <option value="una cabaña">Cabaña</option>
+                    <option value="un departamento">Departamento</option>
+                    <option value="el hostel">Hostel</option>
+                  </select>
+                  <i class="fa-solid fa-chevron-down"></i>
+                </div>
+              </div>
+            </div>
+
+            <div class="wa-preview" aria-live="polite">
+              <span class="wa-preview-label"><i class="fa-brands fa-whatsapp"></i> Así llega tu mensaje</span>
+              <p class="wa-bubble" data-preview></p>
+            </div>
+
+            <a class="btn booking-submit" data-booking-submit><i class="fa-regular fa-comment"></i> Consultar disponibilidad por WhatsApp</a>
+          </form>
+        </div>
       </div>
     </section>
 
